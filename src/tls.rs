@@ -6,6 +6,7 @@ use btls::{
     hash::MessageDigest,
     pkey::{PKey, Private},
     sha::sha256,
+    sign::Signer,
     ssl::{SslContextBuilder, SslMethod},
     x509::{X509, X509NameBuilder},
 };
@@ -35,7 +36,7 @@ fn self_signed_certificate(private_key: &PKey<Private>) -> Result<X509> {
     let mut name = X509NameBuilder::new().context("failed to create X.509 name")?;
     name.append_entry_by_text("CN", "rcgen self signed cert")
         .context("failed to set X.509 common name")?;
-    let name = name.build();
+    let name = name.build().context("failed to finalize X.509 name")?;
 
     // Match rcgen's default serial derivation: the first 20 bytes of the
     // SHA-256 digest of SubjectPublicKeyInfo, with the sign bit cleared.
@@ -67,9 +68,8 @@ fn self_signed_certificate(private_key: &PKey<Private>) -> Result<X509> {
         .context("failed to set X.509 not-after")?;
     cert.set_pubkey(private_key)
         .context("failed to set X.509 public key")?;
-    cert.sign(private_key, MessageDigest::sha256())
-        .context("failed to sign self-signed client certificate")?;
-    Ok(cert.build())
+    cert.sign(Signer::new_oneshot(MessageDigest::sha256(), private_key)?)
+        .context("failed to sign self-signed client certificate")
 }
 
 /// Generate the ephemeral self-signed client certificate used for WARP.
