@@ -398,7 +398,7 @@ async fn https_proxy_tls_connect_and_relay_over_real_socket() -> Result<()> {
     let mut builder = SslConnector::builder(SslMethod::tls())?;
     // The certificate is a test-only self-signed fixture. Test the actual TLS
     // framing/handshake, not a public PKI trust chain.
-    builder.set_verify(SslVerifyMode::NONE);
+    builder.set_verify_mode(SslVerifyMode::NONE)?;
     let config = builder.build().configure()?;
     let socket = TcpStream::connect(addr).await?;
     let mut client = tokio_btls::SslStream::new(config.into_ssl("localhost")?, socket)?;

@@ -24,14 +24,16 @@
       "enabled": false
     },
     {
-      "description": "quiche/octets/datagram-socket are maintained from one SHA-pinned quiche-fast git fork; registry-version cargo update cannot resolve a git ref named after the crate release",
+      "description": "Quiche and BTLS must share one native TLS provider. Coordinate quiche/octets/datagram-socket and BTLS/Tokio BTLS revisions as one validated update.",
       "matchManagers": [
         "cargo"
       ],
       "matchDepNames": [
         "quiche",
         "octets",
-        "datagram-socket"
+        "datagram-socket",
+        "btls",
+        "tokio-btls"
       ],
       "enabled": false
     }

@@ -156,13 +156,13 @@ pub async fn serve_tls_on(
 ) -> Result<()> {
     use btls::ssl::{AlpnError, SslAcceptor, SslFiletype, SslMethod, select_next_proto};
 
-    let mut builder = SslAcceptor::mozilla_modern(SslMethod::tls())?;
+    let mut builder = SslAcceptor::mozilla_intermediate_v5(SslMethod::tls())?;
     builder.set_certificate_chain_file(&tls.certificate)?;
     builder.set_private_key_file(&tls.private_key, SslFiletype::PEM)?;
     builder.check_private_key()?;
     builder.set_alpn_select_callback(|_, client| {
         select_next_proto(b"\x08http/1.1", client).ok_or(AlpnError::NOACK)
-    });
+    })?;
     let acceptor = Arc::new(builder.build());
     let local_addr = listener.local_addr()?;
     config.validate(local_addr)?;
