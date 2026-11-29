@@ -155,7 +155,7 @@ dependencies = [
 [[package]]
 name = "btls"
 version = "0.5.6"
-source = "git+https://github.com/codeandsolder/btls-fast.git?rev=5ec10be4668abd5751721a03219354d4d2243473#5ec10be4668abd5751721a03219354d4d2243473"
+source = "git+https://github.com/codeandsolder/btls-fast.git?rev=b3fff76884844d084ecd9e606abb9eb433234416#b3fff76884844d084ecd9e606abb9eb433234416"
 dependencies = [
  "bitflags",
  "btls-sys",
@@ -167,7 +167,7 @@ dependencies = [
 [[package]]
 name = "btls-sys"
 version = "0.5.6"
-source = "git+https://github.com/codeandsolder/btls-fast.git?rev=5ec10be4668abd5751721a03219354d4d2243473#5ec10be4668abd5751721a03219354d4d2243473"
+source = "git+https://github.com/codeandsolder/btls-fast.git?rev=b3fff76884844d084ecd9e606abb9eb433234416#b3fff76884844d084ecd9e606abb9eb433234416"
 dependencies = [
  "bindgen",
  "cmake",
@@ -307,7 +307,7 @@ checksum = "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6"
 [[package]]
 name = "datagram-socket"
 version = "0.8.1"
-source = "git+https://github.com/codeandsolder/quiche-fast.git?rev=ee6a951d2580d62047e3bf7bd0d05173e5a7ee81#ee6a951d2580d62047e3bf7bd0d05173e5a7ee81"
+source = "git+https://github.com/codeandsolder/quiche-fast.git?rev=de9f420f7a4c1e664005c6e5f592fccbb8e599df#de9f420f7a4c1e664005c6e5f592fccbb8e599df"
 dependencies = [
  "bytes",
  "futures-util",
@@ -847,7 +847,7 @@ checksum = "521739c6d2bac4aa25192232afe6841231376b2b26d4d9fae5ecf8ca5772e441"
 [[package]]
 name = "octets"
 version = "0.3.7"
-source = "git+https://github.com/codeandsolder/quiche-fast.git?rev=ee6a951d2580d62047e3bf7bd0d05173e5a7ee81#ee6a951d2580d62047e3bf7bd0d05173e5a7ee81"
+source = "git+https://github.com/codeandsolder/quiche-fast.git?rev=de9f420f7a4c1e664005c6e5f592fccbb8e599df#de9f420f7a4c1e664005c6e5f592fccbb8e599df"
 
 [[package]]
 name = "once_cell"
@@ -919,7 +919,7 @@ dependencies = [
 [[package]]
 name = "quiche"
 version = "0.30.0"
-source = "git+https://github.com/codeandsolder/quiche-fast.git?rev=ee6a951d2580d62047e3bf7bd0d05173e5a7ee81#ee6a951d2580d62047e3bf7bd0d05173e5a7ee81"
+source = "git+https://github.com/codeandsolder/quiche-fast.git?rev=de9f420f7a4c1e664005c6e5f592fccbb8e599df#de9f420f7a4c1e664005c6e5f592fccbb8e599df"
 dependencies = [
  "btls",
  "bytes",
@@ -1216,7 +1216,7 @@ dependencies = [
 [[package]]
 name = "tokio-btls"
 version = "0.5.6"
-source = "git+https://github.com/codeandsolder/btls-fast.git?rev=5ec10be4668abd5751721a03219354d4d2243473#5ec10be4668abd5751721a03219354d4d2243473"
+source = "git+https://github.com/codeandsolder/btls-fast.git?rev=b3fff76884844d084ecd9e606abb9eb433234416#b3fff76884844d084ecd9e606abb9eb433234416"
 dependencies = [
  "btls",
  "btls-sys",
