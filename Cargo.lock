@@ -1229,9 +1229,9 @@ checksum = "e421abadd41a4225275504ea4d6566923418b7f05506fbc9c0fe86ba7396114b"
 
 [[package]]
 name = "tun-rs"
-version = "2.8.19"
+version = "2.8.20"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d1109518d69ec2bf2097a9c7f80a998be8510a5e945d936d2cbcde163409c737"
+checksum = "633810352a0700daad3d88e12c5bf54c115107d8d1af6c26aec7cdfd5bbf6ad4"
 dependencies = [
  "ahash",
  "blocking",
