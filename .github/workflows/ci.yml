@@ -28,7 +28,7 @@ jobs:
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.validation != 'cross-cache' }}
     permissions:
       contents: read
-    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@7f7207bf30084053ea56f878e0ee5b7d1c6a7b03 # main
+    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@5f4e5e741f5eec9d9b538a58981bebb9ec11d654 # main
     with:
       runner: ubuntu-26.04
       rust-components: "rustfmt clippy"
@@ -73,13 +73,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Resolve native quarantined Rust
         id: compiler
-        uses: codeandsolder/ci-workflows/.github/actions/resolve-rust-toolchain@7f7207bf30084053ea56f878e0ee5b7d1c6a7b03 # main
+        uses: codeandsolder/ci-workflows/.github/actions/resolve-rust-toolchain@5f4e5e741f5eec9d9b538a58981bebb9ec11d654 # main
       - name: Install Rust
         uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: "${{ steps.compiler.outputs.channel }}"
       - name: Setup mandatory sccache
-        uses: codeandsolder/ci-workflows/.github/actions/setup-sccache@7f7207bf30084053ea56f878e0ee5b7d1c6a7b03 # main
+        uses: codeandsolder/ci-workflows/.github/actions/setup-sccache@5f4e5e741f5eec9d9b538a58981bebb9ec11d654 # main
         with:
           rust-toolchain: "${{ steps.compiler.outputs.channel }}"
           rustflags: "cross:x86_64-unknown-linux-musl:baseline"
@@ -123,7 +123,7 @@ jobs:
           retention-days: 7
       - name: Finalize mandatory sccache
         if: always()
-        uses: codeandsolder/ci-workflows/.github/actions/finalize-sccache@7f7207bf30084053ea56f878e0ee5b7d1c6a7b03 # main
+        uses: codeandsolder/ci-workflows/.github/actions/finalize-sccache@5f4e5e741f5eec9d9b538a58981bebb9ec11d654 # main
 
   x86-codegen:
     name: x86 codegen / ${{ matrix.cpu }}
@@ -144,14 +144,14 @@ jobs:
 
       - name: Resolve native quarantined Rust
         id: compiler
-        uses: codeandsolder/ci-workflows/.github/actions/resolve-rust-toolchain@7f7207bf30084053ea56f878e0ee5b7d1c6a7b03 # main
+        uses: codeandsolder/ci-workflows/.github/actions/resolve-rust-toolchain@5f4e5e741f5eec9d9b538a58981bebb9ec11d654 # main
       - name: Install Rust
         uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: "${{ steps.compiler.outputs.channel }}"
 
       - name: Setup mandatory sccache
-        uses: codeandsolder/ci-workflows/.github/actions/setup-sccache@7f7207bf30084053ea56f878e0ee5b7d1c6a7b03 # main
+        uses: codeandsolder/ci-workflows/.github/actions/setup-sccache@5f4e5e741f5eec9d9b538a58981bebb9ec11d654 # main
         with:
           rust-toolchain: "${{ steps.compiler.outputs.channel }}"
           rustflags: "-C target-cpu=${{ matrix.cpu }}"
@@ -162,4 +162,4 @@ jobs:
         run: cargo check --all-targets --all-features --target x86_64-unknown-linux-gnu
       - name: Finalize mandatory sccache
         if: always()
-        uses: codeandsolder/ci-workflows/.github/actions/finalize-sccache@7f7207bf30084053ea56f878e0ee5b7d1c6a7b03 # main
+        uses: codeandsolder/ci-workflows/.github/actions/finalize-sccache@5f4e5e741f5eec9d9b538a58981bebb9ec11d654 # main
