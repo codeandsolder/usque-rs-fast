@@ -39,7 +39,7 @@ time = { version = "0.3", optional = true }
 socket2 = { version = "0.6", optional = true }
 nix = { version = "0.32.0", features = ["net", "socket", "time", "uio"], optional = true }
 datagram-socket = { version = "0.8.0", optional = true }
-fast-socks5 = { git = "https://github.com/codeandsolder/fast-socks5-fast", rev = "1fd2aa0f94076a57550cd4cbf0095ff710a6aa6f", optional = true }
+fast-socks5 = { git = "https://github.com/codeandsolder/fast-socks5-fast", rev = "b2f52dcb9d2b266bc1e121630b257315ef138c4c", optional = true }
 hyper = { version = "1", default-features = false, optional = true }
 hyper-util = { version = "0.1", features = ["tokio"], optional = true }
 http-body-util = { version = "0.1", optional = true }
