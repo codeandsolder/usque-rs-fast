@@ -408,7 +408,7 @@ dependencies = [
 [[package]]
 name = "fast-socks5"
 version = "2.0.0"
-source = "git+https://github.com/codeandsolder/fast-socks5-fast?rev=b6ae9d0d642e13146db4ad3d451eba9c60561e17#b6ae9d0d642e13146db4ad3d451eba9c60561e17"
+source = "git+https://github.com/codeandsolder/fast-socks5-fast?rev=76d2db692695a7a39e05a550cb72bcd749b79ebc#76d2db692695a7a39e05a550cb72bcd749b79ebc"
 dependencies = [
  "log",
  "thiserror",
