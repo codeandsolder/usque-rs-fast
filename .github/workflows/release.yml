@@ -77,7 +77,7 @@ jobs:
 
       - name: Resolve native quarantined Rust
         id: compiler
-        uses: codeandsolder/ci-workflows/.github/actions/resolve-rust-toolchain@5c06a61c68108f1122f95386e1ef149cdda44a3d # main
+        uses: codeandsolder/ci-workflows/.github/actions/resolve-rust-toolchain@736961f4e98ba796ae0d317296476434da4c1db8 # main
       - name: Install Rust
         uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
@@ -85,7 +85,7 @@ jobs:
           components: "${{ matrix.target == 'mipsel-unknown-linux-musl' && 'rust-src' || '' }}"
 
       - name: Setup mandatory shared sccache
-        uses: codeandsolder/ci-workflows/.github/actions/setup-sccache@5c06a61c68108f1122f95386e1ef149cdda44a3d # main
+        uses: codeandsolder/ci-workflows/.github/actions/setup-sccache@736961f4e98ba796ae0d317296476434da4c1db8 # main
         with:
           rust-toolchain: "${{ steps.compiler.outputs.channel }}"
           # Scope the persisted cache by target/CPU. The setup input only
@@ -146,4 +146,4 @@ jobs:
           fail_on_unmatched_files: true
       - name: Finalize mandatory shared sccache
         if: always()
-        uses: codeandsolder/ci-workflows/.github/actions/finalize-sccache@5c06a61c68108f1122f95386e1ef149cdda44a3d # main
+        uses: codeandsolder/ci-workflows/.github/actions/finalize-sccache@736961f4e98ba796ae0d317296476434da4c1db8 # main
