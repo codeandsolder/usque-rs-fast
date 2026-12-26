@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   rust-release-queue:
-    uses: codeandsolder/ci-workflows/.github/workflows/rust-release-review.yml@5c06a61c68108f1122f95386e1ef149cdda44a3d # main
+    uses: codeandsolder/ci-workflows/.github/workflows/rust-release-review.yml@736961f4e98ba796ae0d317296476434da4c1db8 # main
 
   upstream-queue:
     runs-on: ubuntu-26.04
